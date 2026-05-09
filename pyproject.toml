@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "desktop-audio-microphone-transcriber"
+version = "0.1.0"
+description = "Windows 11 desktop app that transcribes mic + system audio with speaker and source attribution."
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = [
+    # Audio capture
+    "sounddevice>=0.4.6",
+    "soundcard>=0.4.3",         # WASAPI loopback on Windows
+    "numpy>=1.26",
+    "soundfile>=0.12",
+
+    # Local transcription
+    "faster-whisper>=1.0.0",
+
+    # Cloud diarization (pluggable provider)
+    "requests>=2.31",
+
+    # Active-window / source detection (Windows)
+    "pywin32>=306; sys_platform == 'win32'",
+    "psutil>=5.9",
+    "uiautomation>=2.0; sys_platform == 'win32'",
+
+    # Agentic fallback
+    "anthropic>=0.40.0",
+
+    # UI
+    "PySide6>=6.6",
+
+    # Misc
+    "pydantic>=2.6",
+    "platformdirs>=4.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+transcriber = "transcriber.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
